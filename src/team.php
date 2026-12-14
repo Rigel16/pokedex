@@ -51,5 +51,7 @@ function addToTeam(PDO $db, int $id): array
  */
 function removeFromTeam(int $id): void
 {
-    // TODO ★ Instructions: step 6 page, section « Le retrait ».
+    $_SESSION['team'] = array_values(
+        array_filter(getTeam(), fn (int $teamId) => $teamId !== $id)
+    );
 }

@@ -191,6 +191,10 @@ function getDescription(descriptions) {
  */
 function getTypes(rawTypes, typesList) {
   // TODO ★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « getTypes et getAbilities ».
+  return rawTypes.map((rawType) => {
+    const found = typesList.find((type) => type.name === rawType.type);
+    return { key: rawType.type, label: found.names.fr };
+  });
 }
 
 /**

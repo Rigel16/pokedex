@@ -20,8 +20,10 @@ function getTeam(): array
  */
 function findPokemonName(PDO $db, int $id): ?string
 {
-    // TODO ★ Instructions: step 6 page, section « Le nom du Pokémon ».
-    return null;
+    $statement = $db->prepare('SELECT name FROM pokemon WHERE id = :id');
+    $statement->execute(['id' => $id]);
+    $name = $statement->fetchColumn();
+    return $name === false ? null : $name;
 }
 
 /**

@@ -9,7 +9,7 @@ require __DIR__ . '/../src/db.php';
 require __DIR__ . '/../src/json.php';
 require __DIR__ . '/../src/team.php';
 
-// TODO ★ Start the session: without it, $_SESSION is forgotten after each request. Instructions: step 6 page, section « La session ».
+session_start();
 
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     sendJson(['team' => getTeam()]);

@@ -178,6 +178,29 @@ function renderTeam() {
 function setupTeam() {
   // TODO ★★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 3, section « setupTeam ».
   // TODO ★★★ Les boutons × de « Mon équipe » : voir la spécification au-dessus de cette fonction. Indices : page de l'étape 3, section « Les emplacements ».
+  document.querySelector('#team-toggle').addEventListener('click', () => {
+    const { id } = currentPokemon;
+    const removing = isInTeam(id);
+    let message = '';
+    if (removing) {
+      removeFromTeam(id);
+    } else {
+      message = addToTeam(id).message;
+    }
+    renderTeam();
+    updateTeamButton(currentPokemon);
+    if (!removing) {
+      showDetailMessage(message);
+    }
+  });
+
+  document.querySelector('#team-slots').addEventListener('click', (event) => {
+    const button = event.target.closest('.slot-remove');
+    if (button) {
+      removeFromTeam(Number(button.dataset.id));
+      renderTeam();
+    }
+  });
 
   // Fourni : mardi, PHP traitera ce formulaire. Pour l'instant, on bloque l'envoi.
   document.querySelector('#team-form').addEventListener('submit', (event) => {

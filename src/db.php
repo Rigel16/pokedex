@@ -8,6 +8,14 @@
  */
 function getDb(): PDO
 {
-    // TODO ★ Instructions: step 5 page, section « La connexion ».
-    throw new RuntimeException('Étape 5 : la connexion PDO est à écrire dans src/db.php (fonction getDb).');
+    static $pdo = null;
+    if ($pdo === null) {
+        $config = require __DIR__ . '/../config.php';
+        $dsn = "mysql:host={$config['host']};port={$config['port']};dbname={$config['dbname']};charset=utf8mb4";
+        $pdo = new PDO($dsn, $config['user'], $config['password'], [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+        ]);
+    }
+    return $pdo;
 }

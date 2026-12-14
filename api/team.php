@@ -15,10 +15,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     sendJson(['team' => getTeam()]);
 }
 
-// TODO ★ Read the action and the id sent by the JavaScript, like a form (in $_POST).
-//        Instructions: step 6 page, section « Les données envoyées ».
-$action = '';
-$id = 0;
+$action = $_POST['action'] ?? '';
+$id = (int) filter_var($_POST['id'] ?? '', FILTER_VALIDATE_INT);
 
 if ($action === 'add') {
     $result = addToTeam(getDb(), $id);

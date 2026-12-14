@@ -66,8 +66,13 @@ function toPokemon(array $row, array $types, array $abilities): array
 function findTypesById(PDO $db): array
 {
     $typesById = [];
-    // TODO ★★ Same pattern as findAbilitiesById() just below, with the pokemon_type and type tables.
-    //         Instructions: step 5 page, section « Les types ».
+    $sql = 'SELECT pt.pokemon_id, t.type_key, t.label
+            FROM pokemon_type pt
+            JOIN type t ON t.type_key = pt.type_key
+            ORDER BY pt.pokemon_id, pt.slot';
+    foreach ($db->query($sql) as $row) {
+        $typesById[$row['pokemon_id']][] = ['key' => $row['type_key'], 'label' => $row['label']];
+    }
     return $typesById;
 }
 

@@ -114,6 +114,11 @@ function findAllPokemons(PDO $db): array
  */
 function findPokemon(PDO $db, int $id): ?array
 {
-    // TODO ★★★ Instructions: step 5 page, section « Un seul Pokémon ».
-    return null;
+    $statement = $db->prepare('SELECT * FROM pokemon WHERE id = :id');
+    $statement->execute(['id' => $id]);
+    $row = $statement->fetch();
+    if ($row === false) {
+        return null;
+    }
+    return toPokemon($row, findTypesById($db)[$id] ?? [], findAbilitiesById($db)[$id] ?? []);
 }

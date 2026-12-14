@@ -14,17 +14,18 @@ $pokemons = [
 // TODO ★ Step 5: replace this hand-written array with the Pokémon of the database.
 //        Instructions: step 5 page, section « Le catalogue depuis la base ».
 
-// TODO ★★ Include the top of the page (partials/header.php). Instructions: step 4 page, section « L'en-tête ».
+require __DIR__ . '/partials/header.php';
 ?>
-<p class="status"><!-- TODO ★ The number of Pokémon in $pokemons. Instructions: step 4 page, section « Le nombre de Pokémon ». --> Pokémon</p>
+<p class="status"><?= count($pokemons) ?> Pokémon</p>
 <ul class="grid">
-  <!-- TODO ★ One card per Pokémon: a foreach loop around the <li> below, the number on 3 digits. Instructions: step 4 page, sections « Une carte par Pokémon » and « Le numéro sur trois chiffres ». -->
+  <?php foreach ($pokemons as $pokemon): ?>
   <li>
     <div class="card">
-      <span class="card-number">#001</span>
-      <img class="card-image" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png" alt="" width="72" height="72">
-      <span class="card-name">Bulbizarre</span>
+      <span class="card-number">#<?= str_pad($pokemon['id'], 3, '0', STR_PAD_LEFT) ?></span>
+      <img class="card-image" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/<?= $pokemon['id'] ?>.png" alt="" width="72" height="72">
+      <span class="card-name"><?= $pokemon['name'] ?></span>
     </div>
   </li>
+  <?php endforeach; ?>
 </ul>
-<?php // TODO ★★ Include the bottom of the page (partials/footer.php). Instructions: step 4 page, section « Le pied de page ». ?>
+<?php require __DIR__ . '/partials/footer.php'; ?>

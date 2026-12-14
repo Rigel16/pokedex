@@ -97,7 +97,9 @@ function findAllPokemons(PDO $db): array
     $abilitiesById = findAbilitiesById($db);
 
     $pokemons = [];
-    // TODO ★ Instructions: step 5 page, section « Les Pokémon ».
+    foreach ($db->query('SELECT * FROM pokemon ORDER BY id') as $row) {
+        $pokemons[] = toPokemon($row, $typesById[$row['id']] ?? [], $abilitiesById[$row['id']] ?? []);
+    }
     return $pokemons;
 }
 

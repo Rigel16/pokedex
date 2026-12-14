@@ -20,7 +20,19 @@ if ($name === '' || mb_strlen($name) > 40 || count($team) === 0) {
     exit;
 }
 
-// TODO ★★ Save the team with prepared queries: one INSERT into team, then one INSERT into team_member
-//         per Pokémon. Then redirect to my-teams.php?saved=<the new team id>.
-//         Instructions: step 7 page, section « Enregistrer ».
+$db = getDb();
+
+$statement = $db->prepare('INSERT INTO team (name) VALUES (:name)');
+$statement->execute(['name' => $name]);
+$teamId = (int) $db->lastInsertId();
+
+$statement = $db->prepare(
+    'INSERT INTO team_member (team_id, pokemon_id, position) VALUES (:team_id, :pokemon_id, :position)'
+);
+foreach ($team as $index => $pokemonId) {
+    $statement->execute(['team_id' => $teamId, 'pokemon_id' => $pokemonId, 'position' => $index + 1]);
+}
+
+header("Location: my-teams.php?saved=$teamId");
+exit;
 

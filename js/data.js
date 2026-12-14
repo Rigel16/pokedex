@@ -130,6 +130,7 @@ function formatHeight(decimeters) {
  */
 function formatWeight(hectograms) {
   // TODO ★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « formatHeight et formatWeight ».
+  return `${(hectograms / 10).toFixed(1).replace('.', ',')} kg`;
 }
 
 /**

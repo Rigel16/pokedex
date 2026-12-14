@@ -6,10 +6,11 @@ require __DIR__ . '/src/db.php';
 
 $pageTitle = 'Mes équipes';
 
-// TODO ★★ One row per team member, newest team first, members in their order:
-//          the columns id, name, created_at (of the team), pokemon_id and pokemon_name.
-//          Instructions: step 7 page, section « Mes équipes ».
-$sql = 'SELECT 1 LIMIT 0';
+$sql = 'SELECT t.id, t.name, t.created_at, p.id AS pokemon_id, p.name AS pokemon_name
+        FROM team t
+        JOIN team_member m ON m.team_id = t.id
+        JOIN pokemon p ON p.id = m.pokemon_id
+        ORDER BY t.created_at DESC, t.id DESC, m.position';
 
 // One row per member: group them by team.
 $teams = [];

@@ -288,4 +288,28 @@ function createEmptySlot() {
  */
 function renderSummary(members) {
   // TODO Bonus ★★★ Indices : page de l'étape 3, section « renderSummary ».
+  const summary = document.querySelector('#team-summary');
+  if (members.length === 0) {
+    const empty = document.createElement('p');
+    empty.className = 'summary-empty';
+    empty.textContent = 'Ajoutez des Pokémon depuis leur fiche : le résumé apparaîtra ici.';
+    summary.replaceChildren(empty);
+    return;
+  }
+
+  const types = new Map(members.flatMap((member) => member.types).map((type) => [type.key, type]));
+  const list = document.createElement('ul');
+  list.className = 'summary-types';
+  list.append(...[...types.values()].map(createTypePill));
+
+  const total = members
+    .flatMap((member) => member.stats)
+    .reduce((sum, stat) => sum + stat.value, 0);
+  const average = document.createElement('strong');
+  average.textContent = Math.round(total / members.length);
+  const paragraph = document.createElement('p');
+  paragraph.className = 'summary-empty';
+  paragraph.append('Moyenne du total des statistiques : ', average);
+
+  summary.replaceChildren(list, paragraph);
 }

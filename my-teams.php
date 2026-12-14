@@ -22,10 +22,14 @@ foreach (getDb()->query($sql) as $row) {
 
 require __DIR__ . '/partials/header.php';
 ?>
-<?php if (isset($_GET['error'])): ?>
+<?php if (($_GET['error'] ?? '') === 'rename'): ?>
+  <p class="toast">Nom inchangé : donnez un nom de 40 caractères au plus.</p>
+<?php elseif (isset($_GET['error'])): ?>
   <p class="toast">Équipe non enregistrée : donnez-lui un nom (40 caractères au plus) et ajoutez au moins un Pokémon.</p>
 <?php elseif (isset($_GET['saved'])): ?>
   <p class="toast">Équipe enregistrée !</p>
+<?php elseif (isset($_GET['renamed'])): ?>
+  <p class="toast">Équipe renommée.</p>
 <?php elseif (isset($_GET['deleted'])): ?>
   <p class="toast">Équipe supprimée.</p>
 <?php endif; ?>
@@ -47,6 +51,11 @@ require __DIR__ . '/partials/header.php';
           </li>
         <?php endforeach; ?>
       </ul>
+      <form class="team-form" method="post" action="rename-team.php">
+        <input type="hidden" name="id" value="<?= (int) $teamId ?>">
+        <input type="text" name="name" value="<?= htmlspecialchars($team['name']) ?>" maxlength="40" required aria-label="Nouveau nom de l'équipe">
+        <button type="submit" class="chip">Renommer</button>
+      </form>
       <form class="saved-team-delete" method="post" action="delete-team.php">
         <input type="hidden" name="id" value="<?= (int) $teamId ?>">
         <button type="submit" class="chip">Supprimer</button>

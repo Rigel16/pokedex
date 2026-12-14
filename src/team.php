@@ -41,6 +41,12 @@ function addToTeam(PDO $db, int $id): array
         return ['ok' => false, 'message' => "Ce Pokémon n'existe pas."];
     }
     $team = getTeam();
+    if (in_array($id, $team, true)) {
+        return ['ok' => false, 'message' => "$name est déjà dans votre équipe."];
+    }
+    if (count($team) >= TEAM_MAX) {
+        return ['ok' => false, 'message' => 'Équipe complète (6/6) : retirez un Pokémon depuis Mon équipe.'];
+    }
     $team[] = $id;
     $_SESSION['team'] = $team;
     return ['ok' => true, 'message' => "$name rejoint votre équipe !"];

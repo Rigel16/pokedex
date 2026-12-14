@@ -36,9 +36,14 @@ function findPokemonName(PDO $db, int $id): ?string
  */
 function addToTeam(PDO $db, int $id): array
 {
-    // TODO ★ Instructions: step 6 page, section « L'ajout ».
-    // TODO ★★ Instructions: step 6 page, section « Les règles ».
-    return ['ok' => false, 'message' => "Étape 6 : l'ajout est à écrire dans src/team.php (fonction addToTeam)."];
+    $name = findPokemonName($db, $id);
+    if ($name === null) {
+        return ['ok' => false, 'message' => "Ce Pokémon n'existe pas."];
+    }
+    $team = getTeam();
+    $team[] = $id;
+    $_SESSION['team'] = $team;
+    return ['ok' => true, 'message' => "$name rejoint votre équipe !"];
 }
 
 /**

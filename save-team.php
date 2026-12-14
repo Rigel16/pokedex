@@ -12,12 +12,13 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-// TODO ★ Read the team name sent by the form ($_POST['name']), without the spaces around it.
-//        If it is empty or longer than 40 characters, or if the team is empty:
-//        redirect to my-teams.php?error=1 and stop.
-//        Instructions: step 7 page, section « Lire et valider ».
-$name = '';
+$name = trim($_POST['name'] ?? '');
 $team = getTeam();
+
+if ($name === '' || mb_strlen($name) > 40 || count($team) === 0) {
+    header('Location: my-teams.php?error=1');
+    exit;
+}
 
 // TODO ★★ Save the team with prepared queries: one INSERT into team, then one INSERT into team_member
 //         per Pokémon. Then redirect to my-teams.php?saved=<the new team id>.

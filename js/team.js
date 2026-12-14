@@ -145,6 +145,20 @@ function updateTeamButton(pokemon) {
 function renderTeam() {
   // TODO ★★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 3, section « renderTeam ».
   // TODO ★★★ Les emplacements de « Mon équipe » : voir la spécification au-dessus de cette fonction. Indices : page de l'étape 3, section « Les emplacements ».
+  document.querySelector('#team-count').textContent = team.length;
+  document.querySelector('#team-count-badge').textContent = team.length;
+  document.querySelectorAll('.card').forEach((card) => {
+    card.classList.toggle('card-in-team', isInTeam(Number(card.dataset.id)));
+  });
+  document.querySelector('#team-form button').disabled = team.length === 0;
+
+  const members = team.map((id) => allPokemons.find((pokemon) => pokemon.id === id));
+  const slots = members.map(createSlot);
+  while (slots.length < TEAM_MAX) {
+    slots.push(createEmptySlot());
+  }
+  document.querySelector('#team-slots').replaceChildren(...slots);
+  renderSummary(members);
 }
 
 /**

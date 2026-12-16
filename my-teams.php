@@ -1,18 +1,19 @@
 <?php
-// Step 7: GET my-teams.php -> the saved teams, newest first.
-// Levels: ★ easy, ★★ medium, ★★★ hard.
+// Étape 7 : GET my-teams.php affiche les équipes enregistrées, la plus récente en premier.
+// Niveaux : ★★ moyen.
 
 require __DIR__ . '/src/db.php';
 
 $pageTitle = 'Mes équipes';
 
+// Une ligne par membre : les trois tables reliées par leurs clés.
 $sql = 'SELECT t.id, t.name, t.created_at, p.id AS pokemon_id, p.name AS pokemon_name
         FROM team t
         JOIN team_member m ON m.team_id = t.id
         JOIN pokemon p ON p.id = m.pokemon_id
         ORDER BY t.created_at DESC, t.id DESC, m.position';
 
-// One row per member: group them by team.
+// Fourni : une ligne par membre, regroupées par équipe.
 $teams = [];
 foreach (getDb()->query($sql) as $row) {
     $teams[$row['id']]['name'] = $row['name'];
@@ -22,14 +23,10 @@ foreach (getDb()->query($sql) as $row) {
 
 require __DIR__ . '/partials/header.php';
 ?>
-<?php if (($_GET['error'] ?? '') === 'rename'): ?>
-  <p class="toast">Nom inchangé : donnez un nom de 40 caractères au plus.</p>
-<?php elseif (isset($_GET['error'])): ?>
+<?php if (isset($_GET['error'])): ?>
   <p class="toast">Équipe non enregistrée : donnez-lui un nom (40 caractères au plus) et ajoutez au moins un Pokémon.</p>
 <?php elseif (isset($_GET['saved'])): ?>
   <p class="toast">Équipe enregistrée !</p>
-<?php elseif (isset($_GET['renamed'])): ?>
-  <p class="toast">Équipe renommée.</p>
 <?php elseif (isset($_GET['deleted'])): ?>
   <p class="toast">Équipe supprimée.</p>
 <?php endif; ?>
@@ -51,11 +48,6 @@ require __DIR__ . '/partials/header.php';
           </li>
         <?php endforeach; ?>
       </ul>
-      <form class="team-form" method="post" action="rename-team.php">
-        <input type="hidden" name="id" value="<?= (int) $teamId ?>">
-        <input type="text" name="name" value="<?= htmlspecialchars($team['name']) ?>" maxlength="40" required aria-label="Nouveau nom de l'équipe">
-        <button type="submit" class="chip">Renommer</button>
-      </form>
       <form class="saved-team-delete" method="post" action="delete-team.php">
         <input type="hidden" name="id" value="<?= (int) $teamId ?>">
         <button type="submit" class="chip">Supprimer</button>

@@ -25,6 +25,8 @@ services:
 
   app:
     build: .
+    image: rigel16/pokedex:1.0
+    platform: linux/amd64
     ports:
       - "8080:80"
     environment:

@@ -7,4 +7,4 @@ RUN docker-php-ext-install pdo_mysql
 
 COPY . /var/www/html/
 
-# TODO ★ « Les réglages » : COPY config.docker.php as config.php in that folder.
+COPY config.docker.php /var/www/html/config.php

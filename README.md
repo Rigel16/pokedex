@@ -8,6 +8,28 @@ Le projet fil rouge des trois jours : un Pokédex des 151 premiers Pokémon, ave
 
 Tu es sur la base de mercredi : la solution de mardi, plus les fichiers Docker à compléter (`compose.yaml`, `Dockerfile`). L'application marche déjà avec XAMPP, WAMP ou MAMP ; aujourd'hui, elle part dans des conteneurs.
 
+## Tester avec les images publiées
+
+Il suffit de Docker : pas besoin de cloner le dépôt ni d'installer PHP.
+
+```bash
+docker network create pokedex-test
+docker run -d --name pokedex-test-db --network pokedex-test --network-alias db --platform linux/amd64 -e MARIADB_ROOT_PASSWORD=pokedex rigel16/pokedex-db:1.0
+docker run -d --name pokedex-test-app --network pokedex-test --platform linux/amd64 -p 8090:80 -e DB_HOST=db -e DB_PASSWORD=pokedex rigel16/pokedex:1.0
+```
+
+Attendre environ une minute (la base importe les Pokémon), puis ouvrir http://localhost:8090.
+
+Pour tout supprimer ensuite :
+
+```bash
+docker rm -f -v pokedex-test-app pokedex-test-db
+docker network rm pokedex-test
+```
+
+- Image de l'application : https://hub.docker.com/r/rigel16/pokedex
+- Image de la base : https://hub.docker.com/r/rigel16/pokedex-db
+
 ## Démarrer
 
 1. Docker Desktop est lancé (Windows, Mac) : `docker run hello-world` affiche « Hello from Docker! ».
